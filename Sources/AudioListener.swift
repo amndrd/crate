@@ -23,7 +23,6 @@ let canListen = true
 #else
 let canListen = false
 #endif
-
 // MARK: - Core Audio
 
 private enum HAL {
