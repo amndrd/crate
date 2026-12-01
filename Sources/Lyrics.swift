@@ -505,15 +505,15 @@ struct LyricsView: View {
         }
     }
 
-    /// `on`: a switch, lit when on and dimmed when off; nil for a plain button
+    /// `on`: a switch, lit when on and like a plain button when off; nil for a plain button
     func roundButton(_ symbol: String, on: Bool? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: 9, weight: .bold))
-                .foregroundColor(.white.opacity(on == true ? 1 : on == false ? 0.35 : 0.7))
+                .foregroundColor(.white.opacity(on == true ? 1 : 0.7))
                 .frame(width: 20, height: 20)
-                .background(Circle().fill(.white.opacity(on == true ? 0.3 : on == false ? 0.06 : 0.12)))
+                .background(Circle().fill(.white.opacity(on == true ? 0.3 : 0.12)))
         }
         .buttonStyle(.plain)
     }
